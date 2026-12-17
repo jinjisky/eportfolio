@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dong Han ePortfolio</title>
+<meta name="claude:search" content="A plain student ePortfolio website for a geoinformatics semester: a health map, two spatial analysis reports with their original figures, and a landform classification project, each with a short reflection. The reader moves between pages with a simple text menu. Also known as a learning portfolio or personal portfolio site.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#1c1c1c,#ececec);--soft:light-dark(#595959,#b0b0b0);--line:light-dark(#d4d4d4,#444);--link:light-dark(#0b57a4,#8ab8ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0 auto;max-width:860px;padding:0 20px;background:var(--bg);color:var(--ink);font:17px/1.6 Arial,Helvetica,sans-serif}
+html{background:var(--bg)}
+a{color:var(--link)}:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+h1{font-size:30px;line-height:1.2;margin:32px 0 10px}h1:focus{outline:none}
+h2{font-size:22px;line-height:1.3;margin:36px 0 10px}h3{font-size:18px;margin:24px 0 6px}
+p,ul{margin:0 0 14px}ul{padding-left:22px}li{margin-bottom:6px}
+nav{display:flex;flex-wrap:wrap;gap:0 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+nav a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none}nav a:hover{text-decoration:underline}nav a[aria-current]{color:var(--ink);font-weight:bold}
+.info{color:var(--soft);font-size:16px}
+figure{margin:22px 0}img{display:block;max-width:100%;height:auto;background:#fff}figcaption{color:var(--soft);font-size:15px;line-height:1.45;margin-top:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+table{border-collapse:collapse;width:100%;margin:0 0 14px;font-size:16px;line-height:1.45}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}td.n{white-space:nowrap}
+footer{margin-top:48px;padding:16px 0 32px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer p{margin:0 0 4px}
+[hidden]{display:none!important}
+@media(max-width:560px){body{font-size:16px;padding:0 16px}h1{font-size:26px}table{font-size:15px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+<a href="#home">Home</a><a href="#health-map">Health map</a><a href="#network-analysis">Network analysis</a><a href="#terrain-analysis">Terrain analysis</a><a href="#landforms">Landforms</a><a href="#about">About</a><a href="#sources">Sources</a>
+</nav>
+<main>
+
+<!-- ========== HOME ========== -->
+<section class="view" id="home" data-title="Home">
+<h1 tabindex="-1">Dong Han, ePortfolio</h1>
+<p>I am an MSc student in GIS, on exchange at the University of Salzburg in 2026/27. This ePortfolio collects my coursework and what I learned from it.</p>
+<h2>Semester 1, winter 2026/27</h2>
+<ul>
+<li><a href="#health-map">A High Score, a Heavy Bill</a>: a world map of health coverage and its cost. Cartographic Design &amp; Geomedia.</li>
+<li><a href="#network-analysis">Tourist attractions in Salzburg</a>: a network analysis. Methods in Spatial Analysis, Assignment 1.</li>
+<li><a href="#terrain-analysis">The Kötschach valley</a>: a terrain analysis. Methods in Spatial Analysis, Assignment 2.</li>
+<li><a href="#landforms">Landforms of the Yangtze River Delta</a>: a classification system and a project plan. GI/EO Project Management and my thesis.</li>
+</ul>
+<h2>What I want to do next</h2>
+<ul>
+<li>Revise the health map with the feedback from my teacher and fellow students.</li>
+<li>Agree on the final list of landform classes by 31 January 2027, and complete the dataset by 28 February 2027.</li>
+<li>Read papers on computer vision models that combine several kinds of remote sensing data, and try one for my landform classification. The plan is to reproduce a first model in PyTorch by 15 March 2027.</li>
+<li>In the long term: finish a thesis that combines elevation data, satellite images and geology to map landforms.</li>
+</ul>
+</section>
+
+<!-- ========== HEALTH MAP ========== -->
+<section class="view" id="health-map" data-title="Health map">
+<h1 tabindex="-1">A High Score, a Heavy Bill</h1>
+<p class="info">Dong Han and Yifan Wang, November 2026. Cartographic Design &amp; Geomedia, Assignment 1.</p>
+<p>A country can offer good health services that many households still cannot afford. This map shows both sides of SDG target 3.8: service coverage (3.8.1) and financial hardship (3.8.2).</p>
+<figure><a href="images/sdg-map-full.jpg"><img src="images/sdg-map-full.jpg" width="2370" height="1685" alt="Map page titled A high score, a heavy bill. A world map colours countries by health service coverage and financial hardship. Countries that are high in both, such as China, Brazil and Argentina, are dark brown with red outlines. Side panels show a scatter plot, hardship by income group in China, and the survey years."></a>
+<figcaption>Map page of the two-page spread. Data: UN SDG Global Database. Boundaries: Natural Earth 1:50m.</figcaption></figure>
+<p>Better coverage usually goes with less hardship. Seven countries break this pattern: Argentina, Brazil, China, Ecuador, Paraguay, Tunisia and Uzbekistan. They score at least 75 for coverage, but 20% or more of their people face hardship.</p>
+<h2>Reflection</h2>
+<!-- CHECK (Dong): drafted from the assignment. Change what is not true for you, and add your own part of the work. -->
+<p>The two indicators do not come from the same year. Coverage is from 2023, while hardship surveys run from 2003 to 2024. We marked missing data and surveys from before 2015 on the map, so that readers can see where the data are weaker.</p>
+<h2>Next step</h2>
+<!-- When you have the feedback, list the points here and add the revised map. -->
+<p>I will revise the map based on the feedback from my teacher and fellow students, and show the new version here next to this one. Some points I have already noticed myself:</p>
+<ul>
+<li>Ecuador, Paraguay and Uzbekistan are outlined but not labelled.</li>
+<li>The labels for Germany and the USA are crowded in the scatter plot.</li>
+<li>The text in one box runs into its frame.</li>
+</ul>
+</section>
+
+<!-- ========== NETWORK ANALYSIS ========== -->
+<section class="view" id="network-analysis" data-title="Network analysis">
+<h1 tabindex="-1">Tourist attractions in Salzburg: network analysis</h1>
+<p class="info">Dong Han, 15 December 2026. Methods in Spatial Analysis, Assignment 1. ArcGIS Online.</p>
+<p>The assignment asks what can be reached on foot and by car in Salzburg. It shows that streets, hills and bridges matter more than distance on the map.</p>
+<h2>Attractions within walking distance</h2>
+<p>303 tourism points lie within 20 minutes on foot of Mirabellplatz 4.</p>
+<figure><img src="images/a1-fig1.jpg" width="746" height="469" alt="Map of Salzburg with walking areas of 5, 10, 15 and 20 minutes around Mirabellplatz and tourism points."><figcaption>Figure 1. Walking areas of 5, 10, 15 and 20 minutes with the OpenStreetMap tourism points.</figcaption></figure>
+<figure><img src="images/a1-fig2.jpg" width="1430" height="726" alt="Stacked bar chart: 51 points within 5 minutes, 134 within 10, 235 within 15 and 303 within 20."><figcaption>Figure 2. Number of points by walking time and group.</figcaption></figure>
+<h2>Five closest museums</h2>
+<p>The five closest museums differ by travel mode, because cars have to go around the old town.</p>
+<figure><img src="images/a1-fig3.jpg" width="746" height="469" alt="Map with walking routes to the five closest museums in and near the old town."><figcaption>Figure 3. Five closest museums on foot.</figcaption></figure>
+<figure><img src="images/a1-fig4.jpg" width="746" height="469" alt="Map with driving routes to the five closest museums, reaching further north and east."><figcaption>Figure 4. Five closest museums by car.</figcaption></figure>
+<h2>Hotels near Getreidegasse</h2>
+<p>The 20 closest hotels are on average 419 m away, a walk of five minutes.</p>
+<figure><img src="images/a1-fig5.jpg" width="746" height="469" alt="Map with walking routes from Getreidegasse to the 20 closest hotels on both sides of the river."><figcaption>Figure 5. The 20 closest hotels with walking routes.</figcaption></figure>
+<h2>Museums near kindergartens, and vehicle routes</h2>
+<p>18 of 73 kindergartens have a museum within ten minutes on foot. One vehicle can visit the eight museums near the best-placed kindergarten in 19.5 minutes. More vehicles finish sooner but drive further in total.</p>
+<figure><img src="images/a1-fig6.jpg" width="746" height="469" alt="Map of the 10-minute walking areas around kindergartens, coloured by the number of museums."><figcaption>Figure 6. Museums within 10 minutes on foot of each kindergarten.</figcaption></figure>
+<figure><img src="images/a1-fig7.jpg" width="746" height="469" alt="Map with one route through all eight museums."><figcaption>Figure 7. One vehicle.</figcaption></figure>
+<figure><img src="images/a1-fig8.jpg" width="746" height="469" alt="Map with two routes in purple and green."><figcaption>Figure 8. Two vehicles, at most four stops each.</figcaption></figure>
+<figure><img src="images/a1-fig9.jpg" width="746" height="469" alt="Map with three routes in purple, blue and green."><figcaption>Figure 9. Three vehicles, at most three stops each.</figcaption></figure>
+<h2>Reflection</h2>
+<!-- CHECK (Dong): drafted from the report. Change what is not true for you. -->
+<p>I learned to ask what a tool optimises. Plan Routes minimises total travel time, so with three vehicles it still used only one. I had to limit the stops per vehicle to compare the options.</p>
+<p>The data are also incomplete. The layer holds only points, so well-known museums such as Haus der Natur are missing, probably because they are mapped as buildings. Next time I would add the buildings before I search.</p>
+</section>
+
+<!-- ========== TERRAIN ANALYSIS ========== -->
+<section class="view" id="terrain-analysis" data-title="Terrain analysis">
+<h1 tabindex="-1">Terrain analysis of the Kötschach valley, Salzburg</h1>
+<p class="info">Dong Han, 15 December 2026. Methods in Spatial Analysis, Assignment 2. ArcGIS Online, with Python for checks and charts.</p>
+<p>The assignment describes the terrain of one river catchment near Bad Gastein and tests how the cell size changes the result. This matters for questions such as rockfall and avalanches.</p>
+<h2>Catchment and elevation</h2>
+<p>The catchment covers 40.65 km² and rises from about 860 m to 3,003 m.</p>
+<figure><img src="images/a2-fig1.jpg" width="586" height="458" alt="Map of the catchment with its 12 sub-catchments."><figcaption>Figure 1. The catchment with its 12 sub-catchments.</figcaption></figure>
+<figure><img src="images/a2-fig2.jpg" width="746" height="470" alt="Hillshade of the catchment with a main valley from south-east to north-west."><figcaption>Figure 2. Hillshade, 5 m elevation model.</figcaption></figure>
+<figure><img src="images/a2-fig3.jpg" width="746" height="470" alt="Elevation map from green in the valley to white on the ridges."><figcaption>Figure 3. Elevation.</figcaption></figure>
+<h2>Slope and aspect</h2>
+<p>The average slope is 32.7°. Only 4.7% of the area is gentler than 10°.</p>
+<figure><img src="images/a2-fig4.jpg" width="746" height="470" alt="Slope map with a flat green valley floor between yellow and red valley walls."><figcaption>Figure 4. Slope in degrees.</figcaption></figure>
+<figure><img src="images/a2-fig5.jpg" width="746" height="470" alt="Aspect map. The two sides of the valley have clearly different colours."><figcaption>Figure 5. Aspect in degrees clockwise from north.</figcaption></figure>
+<figure><img src="images/a2-fig6.jpg" width="1430" height="726" alt="Slope histogram with one peak between 30 and 40 degrees and a mean of 32.71 degrees."><figcaption>Figure 6. Slope histogram of the whole catchment.</figcaption></figure>
+<h2>Slope by elevation zone</h2>
+<p>Slope does not simply increase with elevation. The zone from 2,000 to 2,500 m is gentler than the zones directly below and above it.</p>
+<figure><img src="images/a2-fig7.jpg" width="746" height="470" alt="Map of five elevation zones in different colours."><figcaption>Figure 7. Elevation zones. Zone 1: below 1,000 m; zone 2: 1,000–1,500 m; zone 3: 1,500–2,000 m; zone 4: 2,000–2,500 m; zone 5: above 2,500 m.</figcaption></figure>
+<figure><img src="images/a2-fig8.jpg" width="1430" height="1452" alt="Five slope histograms, one for each elevation zone."><figcaption>Figure 8. Slope histograms by elevation zone.</figcaption></figure>
+<h2>Effect of the cell size</h2>
+<p>From 5 m to 10 m cells little changes. At 100 m the average slope falls to 28.6°, and the share of land steeper than 50° drops from 10.3% to 2.0%.</p>
+<figure><div class="pair"><img src="images/a2-fig9a.jpg" width="586" height="458" alt="Slope at 5 m cells with sharp gullies and ridges."><img src="images/a2-fig9b.jpg" width="586" height="458" alt="Slope at 100 m cells, blurred, without gullies."></div><figcaption>Figure 9. Slope from 5 m cells (left) and 100 m cells (right). Light is steep. Each map has its own grey scale.</figcaption></figure>
+<figure><img src="images/a2-fig10.jpg" width="1430" height="1518" alt="Slope histograms for 5, 10 and 100 m cells in each zone and the whole catchment."><figcaption>Figure 10. Slope histograms for 5 m, 10 m and 100 m cells.</figcaption></figure>
+<h2>Reflection</h2>
+<!-- CHECK (Dong): drafted from the report, including its statement on AI use. Change what is not true for you. -->
+<p>My first study area was shifted by about 75 m against the elevation model, because the tools skipped a transformation between two coordinate systems. I did not find this myself. The AI assistant Claude found it while checking my results, and all statistics were calculated again. Next time I would compare the coordinate systems of all layers first.</p>
+<p>The result is also useful for my <a href="#landforms">landform project</a>, which uses 30 m elevation data on very flat land. I need to test how much of that low relief is still visible at 30 m.</p>
+</section>
+
+<!-- ========== LANDFORMS ========== -->
+<section class="view" id="landforms" data-title="Landforms">
+<h1 tabindex="-1">Landforms of the Yangtze River Delta</h1>
+<p class="info">Dong Han, September to November 2026. Classification system for my master’s thesis; project plan for GI/EO Project Management.</p>
+<p>The existing landform map of Shanghai, Jiangsu, Zhejiang and Anhui has a scale of 1:1,000,000. It contains 61 types from six origins, such as rivers, lakes and the sea. I want to build a more detailed system as the basis for a finer map.</p>
+<h2>A classification system from written sources</h2>
+<p>I went through the national standard GB/T 44060-2024, one origin at a time, and checked which landform types are documented in the region. The sources are mainly journal papers, books, government websites and planning reports. The evidence is stored in a table of about 500 records, with the place, the source and a short quotation.</p>
+<p>The main rules are:</p>
+<ul>
+<li>A type is kept if a written source documents it at a place in the region.</li>
+<li>Only landforms that exist today count, including relict forms. Landforms known only from boreholes or layers do not.</li>
+<li>If a doubtful type had one source only, and the original text could not be found, the type was removed.</li>
+<li>Types that need elevation data for a decision are marked for later.</li>
+</ul>
+<table><thead><tr><th scope="col">Origin</th><th scope="col">Types kept</th><th scope="col">Examples</th></tr></thead><tbody>
+<tr><td>Marine</td><td class="n">30</td><td>beaches, shell ridges, relict sea cliffs</td></tr>
+<tr><td>Lacustrine</td><td class="n">14</td><td>lake beaches, wave-cut lake cliffs, reservoirs</td></tr>
+<tr><td>Fluvial (low plains only)</td><td class="n">35</td><td>delta plains, river islands, natural levees</td></tr>
+<tr><td>Karst</td><td class="n">21</td><td>caves, sinkholes, stone forests</td></tr>
+<tr><td>Volcanic</td><td class="n">15</td><td>lava platforms, volcanic cones</td></tr>
+<tr><td>Tectonic</td><td class="n">16</td><td>fault scarps, hot springs, Danxia landforms</td></tr>
+<tr><td>Gravitational</td><td class="n">8</td><td>landslides, rockfalls, talus</td></tr>
+<tr><td>Biological</td><td class="n">1</td><td>mangrove tidal flats</td></tr>
+<tr><td>Human-made</td><td class="n">30</td><td>salt pans, polders, tailings dams</td></tr>
+<tr><td>Loess</td><td class="n">1</td><td>loess hills; 6 more types are candidates</td></tr>
+<tr><td>Aeolian</td><td class="n">0</td><td>4 types are possible but not yet confirmed</td></tr>
+</tbody></table>
+<p class="info">Working version of 19 October 2026. Reservoirs appear under both lacustrine and human-made. The list still has to be approved by my supervisor.</p>
+<h2>Project plan</h2>
+<p>For the course I planned the next steps in a Project Implementation Plan and a GitLab project: class list, dataset, deep learning model, map and validation. The plan runs from 10 November 2026 to 30 June 2027.</p>
+<!-- When you have a public GitLab link, put it here: <p><a href="https://...">Open the GitLab project</a></p> -->
+<figure><a href="images/gantt.png"><img src="images/gantt.png" width="1800" height="1093" alt="Gantt chart with six work packages from November 2026 to June 2027 and six milestones."></a><figcaption>Schedule of the project YRD-FineLand, version of November 2026.</figcaption></figure>
+<h2>Reflection</h2>
+<!-- CHECK (Dong): drafted from your review reports and the PIP. Change what is not true for you. -->
+<p>Checking the original texts changed the result. In October, five types were removed because their only source could not be confirmed, while others became more certain once the full text had been read. A name in a list is not yet evidence.</p>
+<p>Text can show that a landform exists, but not where its boundary is. For that I need elevation data and satellite images.</p>
+<h2>Next step</h2>
+<p>I will read papers on computer vision models that combine several kinds of remote sensing data. Then I will try such a model on my own classification task, with elevation data, satellite images and geological maps as input.</p>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="view" id="about" data-title="About">
+<h1 tabindex="-1">About me</h1>
+<p>I studied surveying and mapping before I moved to GIS. In 2026/27 I am on exchange at the Department of Geoinformatics (Z_GIS), Paris Lodron University of Salzburg. My master’s thesis is about landform classification in the Yangtze River Delta.</p>
+<h2>Skills in this portfolio</h2>
+<ul>
+<li>Thematic mapping with two variables: <a href="#health-map">Health map</a></li>
+<li>Network analysis in ArcGIS Online: <a href="#network-analysis">Network analysis</a></li>
+<li>Raster and terrain analysis: <a href="#terrain-analysis">Terrain analysis</a></li>
+<li>Literature review, classification and project planning: <a href="#landforms">Landforms</a></li>
+</ul>
+</section>
+
+<!-- ========== SOURCES ========== -->
+<section class="view" id="sources" data-title="Sources">
+<h1 tabindex="-1">Sources</h1>
+<h2>Data and maps</h2>
+<h3>Health map</h3><ul>
+<li>United Nations Statistics Division. <i>SDG Global Database</i>, series SH_ACS_UNHC_25 and SH_OOP_XPD_EARNNET40. Accessed November 2026. <a href="https://unstats.un.org/sdgs/dataportal">unstats.un.org/sdgs/dataportal</a></li>
+<li>World Health Organization and World Bank (2025). Revised definition of SDG indicator 3.8.2, as cited on the map.</li>
+<li>Natural Earth. Country boundaries, 1:50m. <a href="https://www.naturalearthdata.com">naturalearthdata.com</a></li></ul>
+<h3>Network analysis</h3><ul>
+<li>© OpenStreetMap contributors, <a href="https://www.openstreetmap.org/copyright">Open Database License</a>. Layer “OpenStreetMap Tourist Attractions for Europe”, Esri, ArcGIS Living Atlas.</li>
+<li>Kindergarten layer from the course. Basemap: Esri and its data providers, as named on each map.</li></ul>
+<h3>Terrain analysis</h3><ul>
+<li>Digital elevation model of Salzburg, 5 m (DGM5M), used in the course. Layer “Catchments Salzburg”, hosted by Z_GIS.</li>
+<li>Basemap: Esri and its data providers, as named on each map.</li></ul>
+<h3>Landforms</h3><ul>
+<li>Standardization Administration of China (2024). GB/T 44060-2024, <i>Classification and coding rules for landform types</i>.</li>
+<li>Digital landform map of China, 1:1,000,000, part for the Yangtze River Delta.</li></ul>
+<h2>Use of AI</h2>
+<!-- CHECK (Dong): add whether and how AI was used for the health map. Check the landform entry. -->
+<ul>
+<li><b>This website:</b> the AI assistant Claude (Anthropic) built the site and drafted its text from my assignments and project files. I am responsible for the content.</li>
+<li><b>Network and terrain analysis:</b> I ran the analysis in ArcGIS Online, following steps that Claude had organised. Claude filled in the first report with my results and drafted the second. It also checked the results, corrected the coordinate shift and made the histograms of the second report.</li>
+<li><b>Landforms:</b> the AI assistants Codex and Claude searched and compared sources and drafted the review reports. I set the rules and decided on open cases. The project plan and repository files were also prepared with Claude.</li></ul>
+<h2>Privacy</h2>
+<p>My student number was removed from the figures.</p>
+</section>
+</main>
+
+<footer>
+<p>Dong Han, draft of 17 December 2026</p>
+<p>Host university: <a href="https://www.plus.ac.at">Paris Lodron University of Salzburg</a>, Department of Geoinformatics (Z_GIS)</p>
+<!-- Only if you belong to the CDE programme, remove this comment and add the logos from Moodle:
+<p>Co-funded by the European Union. Erasmus Mundus Joint Master (EMJM) “Copernicus Master in Digital Earth”: <a href="https://www.master-cde.eu">www.master-cde.eu</a></p>
+<p>Partner universities: Paris Lodron University of Salzburg, Palacký University Olomouc, Université Bretagne Sud</p>
+-->
+</footer>
+
+<script>
+{
+// Show the page named in the address, such as #about
+const views = [...document.querySelectorAll('.view')], links = [...document.querySelectorAll('nav a')];
+const show = first => {
+  const v = views.find(x => x.id === location.hash.slice(1)) || views[0];
+  views.forEach(x => { x.hidden = x !== v; });
+  links.forEach(a => a.getAttribute('href') === '#' + v.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.title = v.id === 'home' ? 'Dong Han ePortfolio' : v.dataset.title + ', Dong Han ePortfolio';
+  if (!first) { scrollTo(0, 0); v.querySelector('h1').focus({preventScroll: true}); }
+};
+addEventListener('hashchange', () => show(false)); show(true);
+}
+</script>
+</body>
+</html>
